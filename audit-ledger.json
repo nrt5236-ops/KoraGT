@@ -1,0 +1,536 @@
+[
+  {
+    "timestamp": 1795668979089,
+    "name": "CONTAINER_ACTION",
+    "data": {
+      "id": "sim-server-01",
+      "action": "STOP"
+    }
+  },
+  {
+    "timestamp": 1795668959457,
+    "name": "STRESS_TEST_TRIGGERED",
+    "data": {
+      "id": "sim-server-01",
+      "durationSec": 20,
+      "cpu": 92.5,
+      "watts": 124.9,
+      "hourlyCost": 0.0237,
+      "thresholdExceeded": false
+    }
+  },
+  {
+    "timestamp": 1795668762206,
+    "name": "ADMIN_LOGIN_SUCCESS",
+    "data": {
+      "username": "admin"
+    }
+  },
+  {
+    "timestamp": 1795668751283,
+    "name": "ADMIN_SESSION_LOCKED",
+    "data": {}
+  },
+  {
+    "timestamp": 1795668745857,
+    "name": "ADMIN_LOGIN_SUCCESS",
+    "data": {
+      "username": "admin"
+    }
+  },
+  {
+    "timestamp": 1795668743044,
+    "name": "ADMIN_SESSION_LOCKED",
+    "data": {}
+  },
+  {
+    "timestamp": 1795668733690,
+    "name": "CONFIG_HARDWARE_PROFILE",
+    "data": {
+      "machineName": "wildlaptop",
+      "maxTdpWatts": 135,
+      "kwhCostUsd": 0.19
+    }
+  },
+  {
+    "timestamp": 1795668725126,
+    "name": "CONFIG_HARDWARE_PROFILE",
+    "data": {
+      "machineName": "Ryzen7-RTX4060-Laptop",
+      "maxTdpWatts": 135,
+      "kwhCostUsd": 0.19
+    }
+  },
+  {
+    "timestamp": 1795668683743,
+    "name": "CONFIG_HARDWARE_PROFILE",
+    "data": {
+      "machineName": "Ryzen7-RTX4060-Laptop",
+      "maxTdpWatts": 135,
+      "kwhCostUsd": 0.18
+    }
+  },
+  {
+    "timestamp": 1795668677885,
+    "name": "CONFIG_HARDWARE_PROFILE",
+    "data": {
+      "machineName": "Ryzen7-RTX4060-Laptop",
+      "maxTdpWatts": 135,
+      "kwhCostUsd": 0.17
+    }
+  },
+  {
+    "timestamp": 1795668585068,
+    "name": "CONFIG_CIRCUIT_BREAKER",
+    "data": {
+      "maxWatts": 10000,
+      "maxHourlyCost": 10
+    }
+  },
+  {
+    "timestamp": 1795668580692,
+    "name": "CONFIG_CIRCUIT_BREAKER",
+    "data": {
+      "maxWatts": 10000,
+      "maxHourlyCost": 0.021
+    }
+  },
+  {
+    "timestamp": 1795668567287,
+    "name": "CONFIG_CIRCUIT_BREAKER",
+    "data": {
+      "maxWatts": 150,
+      "maxHourlyCost": 0.021
+    }
+  },
+  {
+    "timestamp": 1795668563061,
+    "name": "CONFIG_CIRCUIT_BREAKER",
+    "data": {
+      "maxWatts": 150,
+      "maxHourlyCost": 0.021
+    }
+  },
+  {
+    "timestamp": 1795668556089,
+    "name": "CONFIG_CIRCUIT_BREAKER",
+    "data": {
+      "maxWatts": 150,
+      "maxHourlyCost": 0.02
+    }
+  },
+  {
+    "timestamp": 1795668542513,
+    "name": "CONFIG_CIRCUIT_BREAKER",
+    "data": {
+      "maxWatts": 130,
+      "maxHourlyCost": 0.02
+    }
+  },
+  {
+    "timestamp": 1795668483278,
+    "name": "WORKLOAD_DEPLOY_SCREENED",
+    "data": {
+      "image": "nginx:latest",
+      "auditLog": [
+        {
+          "check": "NIST SP 800-190 Root Privilege Check",
+          "status": "PASS",
+          "detail": "Container executes under non-root user ID."
+        },
+        {
+          "check": "Read-Only Root Filesystem",
+          "status": "PASS",
+          "detail": "Filesystem immutability enforced."
+        },
+        {
+          "check": "Capabilities Drop Check",
+          "status": "PASS",
+          "detail": "Unnecessary Linux kernel capabilities stripped."
+        },
+        {
+          "check": "Seccomp Runtime Sandbox",
+          "status": "PASS",
+          "detail": "Default syscall filtering profile active."
+        }
+      ]
+    }
+  },
+  {
+    "timestamp": 1795668479252,
+    "name": "WORKLOAD_DEPLOY_SCREENED",
+    "data": {
+      "image": "nginx:latest",
+      "auditLog": [
+        {
+          "check": "NIST SP 800-190 Root Privilege Check",
+          "status": "PASS",
+          "detail": "Container executes under non-root user ID."
+        },
+        {
+          "check": "Read-Only Root Filesystem",
+          "status": "FAIL",
+          "detail": "Filesystem immutability enforced."
+        },
+        {
+          "check": "Capabilities Drop Check",
+          "status": "PASS",
+          "detail": "Unnecessary Linux kernel capabilities stripped."
+        },
+        {
+          "check": "Seccomp Runtime Sandbox",
+          "status": "PASS",
+          "detail": "Default syscall filtering profile active."
+        }
+      ]
+    }
+  },
+  {
+    "timestamp": 1795668473434,
+    "name": "WORKLOAD_DEPLOY_SCREENED",
+    "data": {
+      "image": "nginx:latest",
+      "auditLog": [
+        {
+          "check": "NIST SP 800-190 Root Privilege Check",
+          "status": "PASS",
+          "detail": "Container executes under non-root user ID."
+        },
+        {
+          "check": "Read-Only Root Filesystem",
+          "status": "PASS",
+          "detail": "Filesystem immutability enforced."
+        },
+        {
+          "check": "Capabilities Drop Check",
+          "status": "PASS",
+          "detail": "Unnecessary Linux kernel capabilities stripped."
+        },
+        {
+          "check": "Seccomp Runtime Sandbox",
+          "status": "PASS",
+          "detail": "Default syscall filtering profile active."
+        }
+      ]
+    }
+  },
+  {
+    "timestamp": 1795668336853,
+    "name": "CONTAINER_ACTION",
+    "data": {
+      "id": "sim-server-01",
+      "action": "STOP"
+    }
+  },
+  {
+    "timestamp": 1795668324992,
+    "name": "STRESS_TEST_TRIGGERED",
+    "data": {
+      "id": "sim-server-01",
+      "durationSec": 20,
+      "cpu": 92.5,
+      "watts": 124.9,
+      "hourlyCost": 0.015,
+      "thresholdExceeded": false
+    }
+  },
+  {
+    "timestamp": 1795668191315,
+    "name": "ADMIN_LOGIN_SUCCESS",
+    "data": {
+      "username": "admin"
+    }
+  },
+  {
+    "timestamp": 1795582410395,
+    "name": "ADMIN_SESSION_LOCKED",
+    "data": {}
+  },
+  {
+    "timestamp": 1795579277096,
+    "name": "ADMIN_LOGIN_SUCCESS",
+    "data": {
+      "username": "admin"
+    }
+  },
+  {
+    "timestamp": 1795579252119,
+    "name": "ADMIN_SESSION_LOCKED",
+    "data": {}
+  },
+  {
+    "timestamp": 1795578980287,
+    "name": "CONFIG_HARDWARE_PROFILE",
+    "data": {
+      "machineName": "heckticworlddd",
+      "maxTdpWatts": 150,
+      "kwhCostUsd": 0.0012
+    }
+  },
+  {
+    "timestamp": 1795578975676,
+    "name": "CONFIG_HARDWARE_PROFILE",
+    "data": {
+      "machineName": "heckticworlddd",
+      "maxTdpWatts": 150,
+      "kwhCostUsd": 0.12
+    }
+  },
+  {
+    "timestamp": 1795578965770,
+    "name": "CONFIG_HARDWARE_PROFILE",
+    "data": {
+      "machineName": "heckticworlddd",
+      "maxTdpWatts": 150,
+      "kwhCostUsd": 50
+    }
+  },
+  {
+    "timestamp": 1795578919528,
+    "name": "CONFIG_CIRCUIT_BREAKER",
+    "data": {
+      "maxWatts": 150,
+      "maxHourlyCost": 1
+    }
+  },
+  {
+    "timestamp": 1795578915865,
+    "name": "CONFIG_CIRCUIT_BREAKER",
+    "data": {
+      "maxWatts": 205,
+      "maxHourlyCost": 1
+    }
+  },
+  {
+    "timestamp": 1795578840225,
+    "name": "WORKLOAD_DEPLOY_SCREENED",
+    "data": {
+      "image": "corporateamerica",
+      "auditLog": [
+        {
+          "check": "NIST SP 800-190 Root Privilege Check",
+          "status": "PASS",
+          "detail": "Container executes under non-root user ID."
+        },
+        {
+          "check": "Read-Only Root Filesystem",
+          "status": "PASS",
+          "detail": "Filesystem immutability enforced."
+        },
+        {
+          "check": "Capabilities Drop Check",
+          "status": "PASS",
+          "detail": "Unnecessary Linux kernel capabilities stripped."
+        },
+        {
+          "check": "Seccomp Runtime Sandbox",
+          "status": "PASS",
+          "detail": "Default syscall filtering profile active."
+        }
+      ]
+    }
+  },
+  {
+    "timestamp": 1795578837469,
+    "name": "WORKLOAD_DEPLOY_SCREENED",
+    "data": {
+      "image": "corporateamerica",
+      "auditLog": [
+        {
+          "check": "NIST SP 800-190 Root Privilege Check",
+          "status": "PASS",
+          "detail": "Container executes under non-root user ID."
+        },
+        {
+          "check": "Read-Only Root Filesystem",
+          "status": "FAIL",
+          "detail": "Filesystem immutability enforced."
+        },
+        {
+          "check": "Capabilities Drop Check",
+          "status": "PASS",
+          "detail": "Unnecessary Linux kernel capabilities stripped."
+        },
+        {
+          "check": "Seccomp Runtime Sandbox",
+          "status": "PASS",
+          "detail": "Default syscall filtering profile active."
+        }
+      ]
+    }
+  },
+  {
+    "timestamp": 1795578735580,
+    "name": "CONTAINER_ACTION",
+    "data": {
+      "id": "sim-server-01",
+      "action": "STOP"
+    }
+  },
+  {
+    "timestamp": 1795578726972,
+    "name": "STRESS_TEST_TRIGGERED",
+    "data": {
+      "id": "sim-server-01",
+      "durationSec": 20,
+      "cpu": 92.5,
+      "watts": 138.8,
+      "hourlyCost": 0.0028,
+      "thresholdExceeded": false
+    }
+  },
+  {
+    "timestamp": 1795578608899,
+    "name": "ADMIN_LOGIN_SUCCESS",
+    "data": {
+      "username": "admin"
+    }
+  },
+  {
+    "timestamp": 1795578579949,
+    "name": "ADMIN_SESSION_LOCKED",
+    "data": {}
+  },
+  {
+    "timestamp": 1795577040411,
+    "name": "CONTAINER_ACTION",
+    "data": {
+      "id": "sim-server-01",
+      "action": "STOP"
+    }
+  },
+  {
+    "timestamp": 1795577038272,
+    "name": "STRESS_TEST_TRIGGERED",
+    "data": {
+      "id": "sim-server-01",
+      "durationSec": 20,
+      "cpu": 92.5,
+      "watts": 138.8,
+      "hourlyCost": 0.0028,
+      "thresholdExceeded": false
+    }
+  },
+  {
+    "timestamp": 1795577037353,
+    "name": "CONTAINER_ACTION",
+    "data": {
+      "id": "sim-server-01",
+      "action": "STOP"
+    }
+  },
+  {
+    "timestamp": 1795577034847,
+    "name": "CONTAINER_ACTION",
+    "data": {
+      "id": "sim-server-01",
+      "action": "STOP"
+    }
+  },
+  {
+    "timestamp": 1795577030225,
+    "name": "CONTAINER_ACTION",
+    "data": {
+      "id": "06428469a2bf",
+      "action": "STOP"
+    }
+  },
+  {
+    "timestamp": 1795577023810,
+    "name": "CONTAINER_ACTION",
+    "data": {
+      "id": "06428469a2bf",
+      "action": "STOP"
+    }
+  },
+  {
+    "timestamp": 1795576943344,
+    "name": "CONFIG_HARDWARE_PROFILE",
+    "data": {
+      "machineName": "heckticworlddd",
+      "maxTdpWatts": 150,
+      "kwhCostUsd": 0.02
+    }
+  },
+  {
+    "timestamp": 1795576939639,
+    "name": "CONFIG_HARDWARE_PROFILE",
+    "data": {
+      "machineName": "heckticworlddd",
+      "maxTdpWatts": 35,
+      "kwhCostUsd": 0.02
+    }
+  },
+  {
+    "timestamp": 1795576934589,
+    "name": "CONFIG_HARDWARE_PROFILE",
+    "data": {
+      "machineName": "heckticworlddd",
+      "maxTdpWatts": 135,
+      "kwhCostUsd": 0.02
+    }
+  },
+  {
+    "timestamp": 1795576928051,
+    "name": "CONFIG_HARDWARE_PROFILE",
+    "data": {
+      "machineName": "heckticworlddd",
+      "maxTdpWatts": 135,
+      "kwhCostUsd": 1.12
+    }
+  },
+  {
+    "timestamp": 1795576920926,
+    "name": "CONFIG_HARDWARE_PROFILE",
+    "data": {
+      "machineName": "heckticworlddd",
+      "maxTdpWatts": 135,
+      "kwhCostUsd": 0.12
+    }
+  },
+  {
+    "timestamp": 1795576846402,
+    "name": "CONFIG_CIRCUIT_BREAKER",
+    "data": {
+      "maxWatts": 200,
+      "maxHourlyCost": 1
+    }
+  },
+  {
+    "timestamp": 1795576839562,
+    "name": "CONFIG_CIRCUIT_BREAKER",
+    "data": {
+      "maxWatts": 200,
+      "maxHourlyCost": 0.02
+    }
+  },
+  {
+    "timestamp": 1795576787549,
+    "name": "WORKLOAD_DEPLOY_SCREENED",
+    "data": {
+      "image": "corporateamerica",
+      "auditLog": [
+        {
+          "check": "NIST SP 800-190 Root Privilege Check",
+          "status": "PASS",
+          "detail": "Container executes under non-root user ID."
+        },
+        {
+          "check": "Read-Only Root Filesystem",
+          "status": "PASS",
+          "detail": "Filesystem immutability enforced."
+        },
+        {
+          "check": "Capabilities Drop Check",
+          "status": "PASS",
+          "detail": "Unnecessary Linux kernel capabilities stripped."
+        },
+        {
+          "check": "Seccomp Runtime Sandbox",
+          "status": "PASS",
+          "detail": "Default syscall filtering profile active."
+        }
+      ]
+    }
+  }
+]

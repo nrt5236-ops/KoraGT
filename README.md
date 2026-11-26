@@ -1,45 +1,64 @@
-KoraGT Unified Engine
-KoraGT is a cloud-agnostic, cost-efficient server panel and compliance-hardened automation suite. It acts as a unified control plane that merges real-time financial telemetry (FinOps) with strict NIST SP 800-190 container security auditing, eliminating operational blind spots and hidden cloud costs.
+\# KoraGT Unified Engine — Smart Energy \& Fleet Manager
 
-Core Features
-Asynchronous Control Plane: Utilizes Redis and BullMQ to offload heavy container orchestration commands, ensuring the Express REST API remains non-blocking and highly responsive.
 
-NIST SP 800-190 Compliance Auditor: Functions as a strict admission controller for persistent servers. It automatically rejects container manifests that attempt to run as root, lack read-only filesystems, omit default Seccomp profiles, or fail to drop kernel capabilities (--cap-drop=ALL).
 
-Live FinOps Telemetry: Interfaces directly with Docker and cgroups v2 to map raw CPU delta percentages and memory footprints to real-time hourly burn rates.
+KoraGT is a lightweight, cross-platform server energy management and security-hardened workload control plane. It merges real-time energy and financial telemetry (FinOps) with NIST SP 800-190 aligned pre-launch workload screening and automated shutoff guardrails—eliminating operational blind spots and unexpected electricity expenses without requiring external Docker daemons, Redis instances, or specialized hardware sensors.
 
-Automated Cost-Kill Switch: Autonomously suspends idle containers operating below user-defined CPU thresholds (default 2.0%), ensuring unused resources do not incur unnecessary cloud provider fees.
 
-UI Data Mapping: Exposes a perfectly formatted JSON array directly mapping to the Angular frontend dashboard for seamless integration of metrics and lifecycle states.
 
-Prerequisites
-Node.js: v18.0.0 or higher.
+\---
 
-Docker: Engine running on a host with cgroups v2 enabled. The user running KoraGT must have read/write access to /var/run/docker.sock.
 
-Redis: A running Redis instance (local or remote) to handle the BullMQ job queues.
 
-Installation & Setup
-Clone the repository and navigate to the root directory.
+\## Core Features
 
-Install the required Node.js dependencies defined in package.json:
 
-Bash
-npm install
-Ensure your Redis server is running on the default port (6379), or set the REDIS_HOST environment variable.
 
-Start the KoraGT Unified Engine:
+\* \*\*Live Fleet \& Energy Telemetry:\*\* Interfaces directly with Node.js process metrics and host OS performance counters (with safe cross-platform fallbacks) to map real-time processor load and memory usage into live wattage (`W`) and estimated hourly electricity cost (`$/hr`).
 
-Bash
-npm start
-The engine will initialize and listen on port 3000 by default.
+\* \*\*Pre-Launch Safety Screening (NIST SP 800-190 Aligned):\*\* Evaluates workload configurations prior to startup against key hardening rules—verifying Read-Only system files, non-root user execution (`Run As Account ID`), stripped administrator privileges, and runtime isolation—generating an instant `PASS` / `FAIL` Pre-Launch Safety Screening Report.
 
-API Reference
-GET /api/containers
-Fetches a list of all containers across the host, calculates their real-time CPU/memory deltas, maps them to an hourly financial burn rate, and returns the data structure required by the KoraGT dashboard.
+\* \*\*Automated Cost \& Thermal Guard:\*\* Enforces user-configured Maximum Power Ceilings (`Watts`) and Maximum Hourly Spend Ceilings (`$ USD`), automatically pausing or flagging workloads if spikes exceed safe operating thresholds.
 
-POST /api/containers/deploy
-Accepts a JSON Docker manifest in the request body. Routes the manifest through the NISTAuditor. If the manifest passes all security checks (Scorecard 100/100), it queues the deployment job in Redis and returns an HTTP 202 status with a Job ID.
+\* \*\*Facility Power Profile Calibration:\*\* Calibrates cost calculations to your physical environment using custom System Labels, Max Power Ratings (`Watts`), and Local Utility Rates (`$ per kWh`).
 
-POST /api/containers/:id/action
-Accepts a JSON body containing a lifecycle action (e.g., { "action": "STOP" }). Adds the action to the asynchronous worker queue to prevent event-loop blocking and returns a Job ID for frontend tracking.
+\* \*\*Role-Separated Access \& Permanent Audit Log:\*\* Defaults to \*\*View-Only Mode\*\* to prevent accidental changes and requires an authenticated admin session (\*\*Unlock Admin Controls\*\*) to modify thresholds, run stress tests, launch or stop workloads, or inspect the persistent \*\*Activity \& Safety Log\*\*.
+
+
+
+\---
+
+
+
+\## Prerequisites
+
+
+
+\* \*\*Node.js:\*\* `v18.0.0` or higher (`node -v` to verify)
+
+\* \*\*npm:\*\* Included with Node.js (`npm -v` to verify)
+
+\* \*\*Web Browser:\*\* Any modern desktop browser (Google Chrome, Microsoft Edge, Firefox, or Safari)
+
+
+
+\*(KoraGT runs out of the box on Windows, macOS, and Linux with zero external database or container daemon dependencies.)\*
+
+
+
+\---
+
+
+
+\## Installation \& Quick Start (Fresh Machine)
+
+
+
+1\. \*\*Clone the repository and navigate to the project directory:\*\*
+
+&#x20;  ```bash
+
+&#x20;  git clone <YOUR\_GITHUB\_REPO\_URL>
+
+&#x20;  cd <YOUR\_REPO\_FOLDER\_NAME>
+

@@ -3,443 +3,729 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KoraGT Unified Engine</title>
+    <title>KoraGT | Cloud Efficiency & Workload Control Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-base: #0f1519;
-            --bg-panel: #162026;
-            --text-main: #e2e8f0;
-            --text-muted: #94a3b8;
-            --accent: #2dd4bf;
-            --border: #334155;
-            --btn-bg: #1e293b;
+            --bg-main: #0b0f19;
+            --bg-sidebar: #111827;
+            --bg-card: #161e2e;
+            --bg-card-hover: #1e293b;
+            --border: #263147;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
         }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-base);
-            color: var(--text-main);
-            margin: 0;
-            padding: 20px 40px;
-        }
-        header {
-            margin-bottom: 30px;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 15px;
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-main); color: var(--text-primary); display: flex; min-height: 100vh; }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 260px;
+            background: var(--bg-sidebar);
+            border-right: 1px solid var(--border);
+            padding: 24px 16px;
             display: flex;
+            flex-direction: column;
             justify-content: space-between;
-            align-items: center;
         }
-        h1 { margin: 0; font-size: 24px; font-weight: 600; }
-        p.subtitle { margin: 5px 0 0; color: var(--text-muted); font-size: 14px; }
-        
-        .metrics-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-            margin-bottom: 30px;
+        .brand { display: flex; align-items: center; gap: 12px; padding: 0 12px 24px; border-bottom: 1px solid var(--border); }
+        .brand-logo {
+            width: 36px; height: 36px; border-radius: 10px;
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 18px; color: white;
         }
-        .metric-card {
-            background-color: var(--bg-panel);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 20px;
-        }
-        .metric-value { font-size: 28px; font-weight: bold; margin-bottom: 5px; }
-        .metric-label { color: var(--text-muted); font-size: 14px; }
+        .brand-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+        .brand-sub { font-size: 11px; color: var(--text-secondary); }
 
-        .tabs { display: flex; gap: 20px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
-        .tab { padding: 10px 0; color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent; }
-        .tab.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 500; }
-
-        .tab-content { display: none; }
-        .tab-content.active { display: block; }
-
-        .controls-panel {
-            background-color: var(--bg-panel);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 20px;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 20px;
+        .nav-links { margin-top: 24px; display: flex; flex-direction: column; gap: 6px; }
+        .nav-btn {
+            background: transparent; border: none; color: var(--text-secondary);
+            padding: 12px 14px; border-radius: 8px; text-align: left;
+            font-size: 14px; font-weight: 500; cursor: pointer;
+            display: flex; align-items: center; gap: 10px; transition: all 0.2s;
         }
-        .slider { -webkit-appearance: none; width: 200px; height: 6px; background: var(--border); border-radius: 3px; outline: none; }
-        .slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); cursor: pointer; }
-        
-        table { width: 100%; border-collapse: collapse; background-color: var(--bg-panel); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
-        th, td { padding: 15px 20px; text-align: left; border-bottom: 1px solid var(--border); }
-        th { color: var(--text-muted); font-weight: 500; font-size: 14px; }
-        td { font-size: 15px; }
-        .status { color: #4ade80; text-transform: uppercase; font-size: 12px; font-weight: bold; }
-        .status.stopped, .status.exited { color: #f87171; }
-        
-        .btn-group { display: flex; gap: 8px; }
-        button {
-            background-color: var(--btn-bg);
-            color: var(--text-main);
-            border: 1px solid var(--border);
-            padding: 6px 12px;
-            border-radius: 4px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        button:hover { background-color: var(--border); }
-        .cpu-bar { width: 100px; height: 6px; background: var(--border); border-radius: 3px; display: inline-block; vertical-align: middle; margin-right: 10px; }
-        .cpu-fill { height: 100%; background: var(--accent); border-radius: 3px; }
+        .nav-btn:hover { background: var(--bg-card); color: var(--text-primary); }
+        .nav-btn.active { background: rgba(59, 130, 246, 0.15); color: var(--accent); font-weight: 600; }
 
-        .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; color: var(--text-muted); font-size: 13px; margin-bottom: 5px; }
-        .form-group input, .form-group textarea { width: 100%; padding: 10px; background: var(--bg-base); border: 1px solid var(--border); color: var(--text-main); border-radius: 4px; font-family: monospace; }
-        pre.audit-output { background: #090d0f; padding: 15px; border-radius: 6px; border: 1px solid var(--border); font-size: 13px; color: #4ade80; overflow-x: auto; }
-        pre.audit-output.fail { color: #f87171; }
-        pre.log-output { background: #090d0f; padding: 15px; border-radius: 6px; border: 1px solid var(--border); font-size: 13px; color: var(--text-main); height: 350px; overflow-y: auto; }
+        .auth-status-box {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 10px; padding: 14px;
+        }
+        .status-pill {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 20px;
+            margin-bottom: 10px;
+        }
+        .status-locked { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
+        .status-unlocked { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+
+        /* Main Content */
+        .main { flex: 1; padding: 32px; overflow-y: auto; max-width: 1400px; }
+        .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+        .page-title h1 { font-size: 24px; font-weight: 700; }
+        .page-title p { color: var(--text-secondary); font-size: 14px; margin-top: 4px; }
+
+        /* KPI Grid */
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-bottom: 28px; }
+        .kpi-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 12px; padding: 20px;
+        }
+        .kpi-label { font-size: 13px; color: var(--text-secondary); font-weight: 500; }
+        .kpi-value { font-size: 28px; font-weight: 700; margin-top: 8px; }
+        .kpi-sub { font-size: 12px; color: var(--success); margin-top: 6px; }
+
+        /* Panels & Tables */
+        .panel {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 12px; padding: 24px; margin-bottom: 24px;
+        }
+        .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+        .panel-header h2 { font-size: 17px; font-weight: 600; }
+
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; font-size: 12px; text-transform: uppercase; color: var(--text-secondary); padding: 12px; border-bottom: 1px solid var(--border); }
+        td { padding: 14px 12px; border-bottom: 1px solid var(--border); font-size: 14px; }
+        tr:last-child td { border-bottom: none; }
+
+        .badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .badge-green { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+        .badge-blue { background: rgba(59, 130, 246, 0.15); color: var(--accent); }
+        .badge-red { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
+
+        /* Buttons & Forms */
+        .btn {
+            background: var(--accent); color: white; border: none;
+            padding: 9px 16px; border-radius: 8px; font-size: 13px; font-weight: 600;
+            cursor: pointer; transition: 0.2s;
+        }
+        .btn:hover { background: var(--accent-hover); }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-primary); }
+        .btn-outline:hover { background: var(--bg-card-hover); }
+        .btn-danger { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); }
+        .btn-danger:hover { background: var(--danger); color: white; }
+        .btn-sm { padding: 6px 12px; font-size: 12px; }
+
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 18px; }
+        .form-group label { display: block; font-size: 13px; color: var(--text-secondary); margin-bottom: 6px; }
+        .form-group input, .form-group select {
+            width: 100%; background: var(--bg-main); border: 1px solid var(--border);
+            color: var(--text-primary); padding: 10px 12px; border-radius: 8px; font-size: 14px;
+        }
+
+        .checkbox-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 14px; }
+        .checkbox-row input { width: 16px; height: 16px; accent-color: var(--accent); }
+
+        /* Tab Visibility */
+        .tab-section { display: none; }
+        .tab-section.active { display: block; }
+
+        /* Modal */
+        .modal-backdrop {
+            display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75);
+            align-items: center; justify-content: center; z-index: 50;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 14px; padding: 28px; width: 100%; max-width: 420px;
+        }
+        .modal h3 { font-size: 18px; margin-bottom: 8px; }
+        .modal p { font-size: 13px; color: var(--text-secondary); margin-bottom: 18px; }
+
+        .toast {
+            position: fixed; bottom: 24px; right: 24px; background: var(--bg-card);
+            border: 1px solid var(--accent); padding: 14px 20px; border-radius: 10px;
+            font-size: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            display: none; z-index: 100;
+        }
     </style>
 </head>
 <body>
 
-    <header>
+    <!-- Sidebar -->
+    <aside class="sidebar">
         <div>
-            <h1>KoraGT Unified Engine</h1>
-            <p class="subtitle">Container control, NIST SP 800-190 admission audit, FinOps cost-kill</p>
-        </div>
-        <div style="color: #4ade80; font-size: 14px; border: 1px solid #166534; padding: 6px 12px; border-radius: 20px; background: rgba(22, 101, 52, 0.2);">
-            ● Engine running
-        </div>
-    </header>
-
-    <div class="metrics-grid">
-        <div class="metric-card">
-            <div class="metric-value" id="val-containers">0</div>
-            <div class="metric-label">Containers running</div>
-        </div>
-        <div class="metric-card">
-            <div class="metric-value" id="val-burn">$0.0000</div>
-            <div class="metric-label">Burn rate per hour</div>
-        </div>
-        <div class="metric-card">
-            <div class="metric-value" id="val-jobs">0</div>
-            <div class="metric-label">Jobs in queue</div>
-        </div>
-        <div class="metric-card">
-            <div class="metric-value" id="val-cpu">0.0%</div>
-            <div class="metric-label">Average CPU</div>
-        </div>
-    </div>
-
-    <div class="tabs">
-        <div class="tab active" onclick="switchTab('containers')">Containers</div>
-        <div class="tab" onclick="switchTab('deploy')">Deploy and audit</div>
-        <div class="tab" onclick="switchTab('queue')">Job queue</div>
-        <div class="tab" onclick="switchTab('logs')">Live logs</div>
-        <div class="tab" onclick="switchTab('minecraft')">Minecraft Console</div>
-    </div>
-
-    <!-- TAB 1: CONTAINERS -->
-    <div id="tab-containers" class="tab-content active">
-        <div class="controls-panel">
-            <span style="font-weight: 500;">Idle threshold: <span id="val-threshold">2.0</span>% CPU</span>
-            <input type="range" min="0" max="10" step="0.1" value="2.0" class="slider" id="threshold-slider">
-            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin-left: 20px;">
-                <input type="checkbox" id="auto-stop-chk" checked>
-                Stop idle containers automatically
-            </label>
-        </div>
-
-        <table>
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>ID</th>
-                    <th>Status</th>
-                    <th>CPU</th>
-                    <th>Memory</th>
-                    <th>Burn/hr</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody id="container-table-body">
-                <tr><td colspan="7" style="text-align: center; color: var(--text-muted);">Loading containers...</td></tr>
-            </tbody>
-        </table>
-    </div>
-
-    <!-- TAB 2: DEPLOY AND AUDIT -->
-    <div id="tab-deploy" class="tab-content">
-        <div class="metric-card" style="max-width: 800px;">
-            <h3>Deploy Container with NIST SP 800-190 Compliance Audit</h3>
-            <p class="subtitle" style="margin-bottom: 20px;">Submitting an unsafe configuration (e.g., running as root or missing security profiles) will trigger an admission denial.</p>
-            
-            <div class="form-group">
-                <label>Container Image</label>
-                <input type="text" id="deploy-image" value="nginx:latest">
+            <div class="brand">
+                <div class="brand-logo">K</div>
+                <div>
+                    <div class="brand-title">KoraGT</div>
+                    <div class="brand-sub">Smart Energy & Fleet Manager</div>
+                </div>
             </div>
-            <div class="form-group">
-                <label>Container Name</label>
-                <input type="text" id="deploy-name" value="secure-nginx">
-            </div>
-            <div class="form-group">
-                <label>JSON Manifest Configuration (HostConfig & User)</label>
-                <textarea id="deploy-config" rows="8">{
-  "Image": "nginx:latest",
-  "name": "secure-nginx",
-  "User": "1000:1000",
-  "HostConfig": {
-    "ReadonlyRootfs": true,
-    "CapDrop": ["ALL"],
-    "RestartPolicy": { "Name": "unless-stopped" },
-    "SecurityOpt": ["seccomp=default"]
-  }
-}</textarea>
-            </div>
-            <button onclick="deployContainer()" style="background: var(--accent); color: #000; font-weight: bold; padding: 10px 20px;">Run NIST Audit & Deploy</button>
-            
-            <div style="margin-top: 20px;">
-                <label>Audit & Deployment Result Log:</label>
-                <pre id="deploy-result" class="audit-output">Awaiting deployment dispatch...</pre>
-            </div>
-        </div>
-    </div>
 
-    <!-- TAB 3: JOB QUEUE -->
-    <div id="tab-queue" class="tab-content">
-        <div class="metric-card">
-            <h3>BullMQ Asynchronous Operations Queue</h3>
-            <p class="subtitle" style="margin-bottom: 20px;">Real-time queue tracking for container deployments and lifecycle operations.</p>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Job ID</th>
-                        <th>Action / Type</th>
-                        <th>Payload Data</th>
-                        <th>Timestamp</th>
-                    </tr>
-                </thead>
-                <tbody id="job-table-body">
-                    <tr><td colspan="4" style="text-align: center; color: var(--text-muted);">Loading queue status...</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <!-- TAB 4: LIVE LOGS -->
-    <div id="tab-logs" class="tab-content">
-        <div class="metric-card">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
-                <h3>Container Real-Time Stream Logs</h3>
-                <select id="log-container-select" onchange="fetchLogs()" style="background: var(--bg-base); color: var(--text-main); border: 1px solid var(--border); padding: 6px 12px; border-radius: 4px;">
-                    <option value="">Select a container...</option>
-                </select>
-            </div>
-            <pre id="log-output-box" class="log-output">Select a running container to view stdout/stderr stream...</pre>
-        </div>
-    </div>
-
-    <!-- TAB 5: MINECRAFT SERVER CONSOLE -->
-    <div id="tab-minecraft" class="tab-content">
-        <div class="server-dashboard" style="display: grid; grid-template-columns: 250px 1fr; gap: 20px;">
-            <!-- Side Navigation -->
-            <nav style="background: var(--bg-panel); padding: 20px; border-radius: 6px; border: 1px solid var(--border);">
-                <h3 style="margin-top: 0;">my-minecraft-server</h3>
-                <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px;">
-                    <li style="color: var(--accent); font-weight: bold; cursor: pointer;">Terminal Console</li>
-                    <li style="color: var(--text-muted); cursor: pointer;">File Manager</li>
-                    <li style="color: var(--text-muted); cursor: pointer;">Databases</li>
-                    <li style="color: var(--text-muted); cursor: pointer;">Schedules</li>
-                    <li style="color: var(--text-muted); cursor: pointer;">Network & Ports</li>
-                </ul>
+            <nav class="nav-links">
+                <button class="nav-btn active" onclick="switchTab('overview', this)">📊 Live Fleet & Energy</button>
+                <button class="nav-btn" onclick="switchTab('launch', this)">🚀 Launch Safe Workload</button>
+                <button class="nav-btn" onclick="switchTab('costguard', this)">🛡️ Automated Cost Guard</button>
+                <button class="nav-btn" onclick="switchTab('hardware', this)">⚡ Facility Power Profile</button>
+                <button class="nav-btn" onclick="switchTab('activity', this)">📋 Activity & Safety Log</button>
             </nav>
+        </div>
 
-            <!-- Main Console Area -->
-            <main>
-                <div class="power-bar" style="display: flex; gap: 10px; margin-bottom: 20px;">
-                    <button style="background: #166534; color: white;">Start</button>
-                    <button style="background: #2563eb; color: white;">Restart</button>
-                    <button style="background: #991b1b; color: white;">Stop</button>
-                    <button style="background: #7f1d1d; color: white;">Kill</button>
+        <div class="auth-status-box">
+            <div id="authBadge" class="status-pill status-locked">🔒 View-Only Mode</div>
+            <p id="authDesc" style="font-size: 12px; color: var(--text-secondary); margin-bottom: 12px;">
+                Sign in with your administrator password to unlock workload controls.
+            </p>
+            <button id="authActionBtn" class="btn" style="width: 100%;" onclick="openLoginModal()">Unlock Admin Controls</button>
+        </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main">
+        <div class="topbar">
+            <div class="page-title">
+                <h1 id="headerTitle">Live Fleet & Energy Overview</h1>
+                <p id="headerSubtitle">Monitor active applications, real-time electricity draw, and hourly operating costs.</p>
+            </div>
+            <button class="btn btn-outline" onclick="refreshAll()">↻ Refresh Live Data</button>
+        </div>
+
+        <!-- Top KPI Summary -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">Active Workloads</div>
+                <div class="kpi-value" id="kpiCount">0</div>
+                <div class="kpi-sub">Monitored every 5 seconds</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Total Power Draw</div>
+                <div class="kpi-value" id="kpiWatts">0.0 W</div>
+                <div class="kpi-sub" id="kpiMachine">Calibrated to host hardware</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Estimated Hourly Cost</div>
+                <div class="kpi-value" id="kpiCost">$0.0000</div>
+                <div class="kpi-sub">Live utility rate tracking</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Auto-Protection Status</div>
+                <div class="kpi-value" id="kpiGuardStatus" style="color: var(--success);">Active</div>
+                <div class="kpi-sub" id="kpiGuardLimit">Stops runaway power spikes</div>
+            </div>
+        </div>
+
+        <!-- TAB 1: Live Fleet & Energy -->
+        <section id="tab-overview" class="tab-section active">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Running Workloads & Energy Breakdown</h2>
+                    <span class="badge badge-green">Live Telemetry Connected</span>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Application / Service</th>
+                            <th>Status</th>
+                            <th>Processor Load</th>
+                            <th>Power Draw</th>
+                            <th>Hourly Cost</th>
+                            <th>Controls</th>
+                        </tr>
+                    </thead>
+                    <tbody id="containerTableBody">
+                        <tr><td colspan="6" style="color: var(--text-secondary);">Fetching active workloads...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- TAB 2: Launch Safe Workload -->
+        <section id="tab-launch" class="tab-section">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Launch a Pre-Screened Application</h2>
+                    <span class="badge badge-blue">Automated Safety Check Enabled</span>
+                </div>
+                <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 20px;">
+                    Every new application is automatically screened against enterprise safety rules before startup to prevent unauthorized system access.
+                </p>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Application Image Name</label>
+                        <input type="text" id="deployImage" value="nginx:latest" placeholder="e.g., nginx:latest">
+                    </div>
+                    <div class="form-group">
+                        <label>Run As Account ID</label>
+                        <input type="text" id="deployUser" value="1000" placeholder="1000 (Standard User)">
+                    </div>
+                    <div class="form-group">
+                        <label>Auto-Recovery Policy</label>
+                        <select id="deployRestart">
+                            <option value="always">Always Restart Automatically</option>
+                            <option value="unless-stopped">Restart Unless Manually Stopped</option>
+                            <option value="no">Do Not Auto-Restart (Fails Safety Check)</option>
+                        </select>
+                    </div>
                 </div>
 
-                <!-- Terminal Window -->
-                <div style="background: #000; border-radius: 6px; padding: 15px; font-family: monospace; height: 400px; overflow-y: auto; color: #a3a3a3;">
-                    <div>[Server thread/INFO]: Starting minecraft server version 1.20.4</div>
-                    <div>[Server thread/INFO]: Loading properties</div>
-                    <div>[Server thread/INFO]: Default game type: SURVIVAL</div>
-                    <div style="color: #4ade80;">[Server thread/INFO]: Done (2.143s)! For help, type "help"</div>
+                <div class="checkbox-row">
+                    <input type="checkbox" id="deployReadonly" checked>
+                    <label for="deployReadonly">Lock system files to Read-Only mode (Prevents tampering)</label>
                 </div>
-                
-                <!-- Command Input -->
-                <input type="text" placeholder="Type a command..." style="width: 100%; margin-top: 10px; padding: 10px; background: var(--bg-panel); border: 1px solid var(--border); color: white; border-radius: 4px;">
-            </main>
+                <div class="checkbox-row">
+                    <input type="checkbox" id="deployCapDrop" checked>
+                    <label for="deployCapDrop">Strip unnecessary administrator privileges</label>
+                </div>
+                <div class="checkbox-row">
+                    <input type="checkbox" id="deploySeccomp" checked>
+                    <label for="deploySeccomp">Enable standard runtime isolation shield</label>
+                </div>
+
+                <div style="margin-top: 20px; display: flex; gap: 12px;">
+                    <button class="btn" onclick="deployContainer()">Verify & Launch Application</button>
+                </div>
+
+                <div id="auditResultBox" style="margin-top: 20px; display: none; background: var(--bg-main); padding: 16px; border-radius: 10px; border: 1px solid var(--border);">
+                    <h4 style="font-size: 14px; margin-bottom: 10px;">Pre-Launch Safety Screening Report:</h4>
+                    <div id="auditResultList" style="font-size: 13px; display: flex; flex-direction: column; gap: 6px;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: Automated Cost Guard -->
+        <section id="tab-costguard" class="tab-section">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Automated Cost & Thermal Guard</h2>
+                    <span class="badge badge-green">24/7 Protection</span>
+                </div>
+                <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 20px;">
+                    Set maximum power and hourly spending ceilings. If any application experiences a runaway spike, KoraGT automatically pauses it to protect your hardware and utility budget.
+                </p>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Maximum Power Ceiling (Watts)</label>
+                        <input type="number" id="cbMaxWatts" value="130" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Maximum Hourly Spend Ceiling ($ USD)</label>
+                        <input type="number" id="cbMaxCost" value="0.02" step="0.005">
+                    </div>
+                </div>
+
+                <button class="btn" onclick="saveCircuitBreaker()">Save Protection Thresholds</button>
+            </div>
+        </section>
+
+        <!-- TAB 4: Facility Power Profile -->
+        <section id="tab-hardware" class="tab-section">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Server Hardware & Electricity Rate Calibration</h2>
+                </div>
+                <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 20px;">
+                    Customize your server's power rating and local electricity rate so KoraGT calculates exact dollar-and-cent energy costs.
+                </p>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>System Label</label>
+                        <input type="text" id="hwName" value="Ryzen7-RTX4060-Laptop">
+                    </div>
+                    <div class="form-group">
+                        <label>Max Power Rating (Watts)</label>
+                        <input type="number" id="hwTdp" value="135">
+                    </div>
+                    <div class="form-group">
+                        <label>Local Utility Rate ($ per kWh)</label>
+                        <input type="number" id="hwRate" value="0.12" step="0.01">
+                    </div>
+                </div>
+
+                <button class="btn" onclick="saveHardwareProfile()">Update Calibration</button>
+            </div>
+        </section>
+
+        <!-- TAB 5: Activity & Safety Log -->
+        <section id="tab-activity" class="tab-section">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Permanent Activity & Safety Log</h2>
+                    <span class="badge badge-blue">Saved to Local Disk</span>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Event Type</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody id="activityTableBody">
+                        <tr><td colspan="3" style="color: var(--text-secondary);">Locked. Unlock admin session to view audit logs.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Admin Login Modal -->
+    <div id="loginModal" class="modal-backdrop" onclick="handleBackdropClick(event)">
+        <div class="modal">
+            <h3>Unlock Administrator Controls</h3>
+            <p>Enter your administrator password to unlock full workload management.</p>
+            <div class="form-group" style="margin-bottom: 12px;">
+                <label>Username</label>
+                <input type="text" id="loginUser" value="admin">
+            </div>
+            <div class="form-group" style="margin-bottom: 18px;">
+                <label>Password</label>
+                <input type="password" id="loginPass" value="admin">
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button class="btn btn-outline" type="button" onclick="closeLoginModal()">Cancel</button>
+                <button class="btn" type="button" onclick="submitLogin()">Unlock</button>
+            </div>
         </div>
     </div>
+
+    <div id="toast" class="toast"></div>
 
     <script>
-        // Tab switching logic
-        function switchTab(tabName) {
-            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-            
-            event.currentTarget.classList.add('active');
-            document.getElementById(`tab-${tabName}`).classList.add('active');
+        let sessionToken = sessionStorage.getItem('kgt_token') || '';
 
-            if (tabName === 'queue') fetchQueue();
-            if (tabName === 'logs') populateLogDropdown();
+        const tabHeaders = {
+            overview: ['Live Fleet & Energy Overview', 'Monitor active applications, real-time electricity draw, and hourly operating costs.'],
+            launch: ['Launch Safe Workload', 'Deploy new applications with automated pre-launch security and compliance screening.'],
+            costguard: ['Automated Cost Guard', 'Configure automatic shutoff ceilings to prevent runaway power or spending spikes.'],
+            hardware: ['Facility Power Profile', 'Calibrate system wattage ratings and local utility electricity rates.'],
+            activity: ['Activity & Safety Log', 'Review permanent audit history of launches, sign-ins, and automated safety interventions.']
+        };
+
+        function switchTab(tabId, btn) {
+            if (tabId !== 'overview' && !sessionToken) {
+                showToast('Session locked. Unlock admin controls to access this section.', true);
+                return openLoginModal();
+            }
+            document.querySelectorAll('.tab-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById('tab-' + tabId).classList.add('active');
+            btn.classList.add('active');
+            document.getElementById('headerTitle').textContent = tabHeaders[tabId][0];
+            document.getElementById('headerSubtitle').textContent = tabHeaders[tabId][1];
         }
 
-        const slider = document.getElementById('threshold-slider');
-        const thresholdVal = document.getElementById('val-threshold');
-        slider.oninput = function() { thresholdVal.textContent = this.value; }
+        function showToast(msg, isError = false) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.style.borderColor = isError ? 'var(--danger)' : 'var(--success)';
+            t.style.display = 'block';
+            setTimeout(() => { t.style.display = 'none'; }, 4000);
+        }
 
-        async function triggerAction(id, action) {
-            try {
-                await fetch(`/api/containers/${id}/action`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ action: action })
-                });
-                fetchMetrics();
-            } catch (err) {
-                console.error('Failed to dispatch action', err);
+        function updateAuthUI() {
+            const badge = document.getElementById('authBadge');
+            const desc = document.getElementById('authDesc');
+            const btn = document.getElementById('authActionBtn');
+            if (sessionToken) {
+                badge.className = 'status-pill status-unlocked';
+                badge.textContent = '🔓 Admin Session Active';
+                desc.textContent = 'Full control enabled. Protected by session token.';
+                btn.textContent = 'Lock Session';
+                btn.onclick = async () => {
+                    if (sessionToken) {
+                        await fetch('/api/auth/logout', {
+                            method: 'POST',
+                            headers: { 'Authorization': 'Bearer ' + sessionToken }
+                        }).catch(() => {});
+                    }
+                    sessionToken = '';
+                    sessionStorage.removeItem('kgt_token');
+                    document.getElementById('activityTableBody').innerHTML =
+                        '<tr><td colspan="3" style="color: var(--text-secondary);">Locked. Unlock admin session to view audit logs.</td></tr>';
+                    switchTab('overview', document.querySelector('.nav-btn'));
+                    updateAuthUI();
+                    showToast('Admin controls locked and session revoked.');
+                };
+            } else {
+                badge.className = 'status-pill status-locked';
+                badge.textContent = '🔒 View-Only Mode';
+                desc.textContent = 'Sign in with your administrator password to unlock workload controls.';
+                btn.textContent = 'Unlock Admin Controls';
+                btn.onclick = openLoginModal;
             }
         }
 
-        async function fetchMetrics() {
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.add('open');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('open');
+        }
+
+        function handleBackdropClick(event) {
+            if (event.target.id === 'loginModal') {
+                closeLoginModal();
+            }
+        }
+
+        async function submitLogin() {
+            const username = document.getElementById('loginUser').value;
+            const password = document.getElementById('loginPass').value;
+
+            const res = await fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+            const data = await res.json();
+            if (res.ok && data.token) {
+                sessionToken = data.token;
+                sessionStorage.setItem('kgt_token', sessionToken);
+                closeLoginModal();
+                updateAuthUI();
+                showToast('Admin session unlocked!');
+                fetchJobs();
+            } else {
+                showToast(data.error || 'Authentication failed.', true);
+            }
+        }
+
+        // Client-side fetchContainers()
+        async function fetchContainers() {
             try {
                 const res = await fetch('/api/containers');
-                const data = await res.json();
-                
-                let html = '';
-                let totalBurn = 0;
-                let activeCount = 0;
-                let totalCpu = 0;
+                const items = await res.json();
+                const tbody = document.getElementById('containerTableBody');
 
-                data.forEach(c => {
-                    const isRunning = c.status === 'running';
-                    if (isRunning) {
-                        activeCount++;
-                        totalCpu += c.cpu;
-                    }
-                    totalBurn += c.burnRate;
+                let totalWatts = 0;
+                let totalCost = 0;
 
-                    html += `
-                    <tr>
-                        <td>
-                            <strong>${c.name}</strong><br>
-                            <span style="color: var(--text-muted); font-size: 13px;">${c.image.split(':')[0]}</span>
-                        </td>
-                        <td style="color: var(--text-muted);">${c.id}</td>
-                        <td class="status ${!isRunning ? 'stopped' : ''}">${c.status}</td>
-                        <td>
-                            <div class="cpu-bar"><div class="cpu-fill" style="width: ${Math.min(c.cpu, 100)}%;"></div></div>
-                            ${c.cpu}%
-                        </td>
-                        <td>${c.memory} MB</td>
-                        <td>$${c.burnRate.toFixed(4)}</td>
-                        <td>
-                            <div class="btn-group">
-                                <button onclick="triggerAction('${c.fullId}', 'start')">Start</button>
-                                <button onclick="triggerAction('${c.fullId}', 'stop')">Stop</button>
-                                <button onclick="triggerAction('${c.fullId}', 'restart')">Restart</button>
-                            </div>
-                        </td>
-                    </tr>`;
-                });
+                if (!items.length) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="color: var(--text-secondary);">No active workloads detected. Use "Launch Safe Workload" to start one.</td></tr>';
+                } else {
+                    tbody.innerHTML = items.map(c => {
+                        const watts = Number(c.power_draw_watts || 0);
+                        const cost = Number(c.burnRate || 0);
+                        totalWatts += watts;
+                        totalCost += cost;
 
-                document.getElementById('container-table-body').innerHTML = html || '<tr><td colspan="7">No containers found</td></tr>';
-                document.getElementById('val-containers').textContent = activeCount;
-                document.getElementById('val-burn').textContent = `$${totalBurn.toFixed(4)}`;
-                document.getElementById('val-cpu').textContent = activeCount > 0 ? (totalCpu / activeCount).toFixed(1) + '%' : '0.0%';
+                        const isHost = c.id === 'java-host-process';
+                        const subLabel = isHost
+                            ? 'Host System Process'
+                            : (c.simulated ? 'Simulated Server (Safe Stress Target)' : 'Isolated Container');
 
+                        const statusBadge = c.tripped
+                            ? '<span class="badge badge-red">Spike / Over Cap</span>'
+                            : (c.stressed
+                                ? '<span class="badge badge-blue">Stress Testing</span>'
+                                : `<span class="badge badge-green">${c.state || 'Running'}</span>`);
+
+                        const controlsHtml = isHost
+                            ? '<span style="font-size:12px;color:var(--text-secondary);">Monitored Only</span>'
+                            : `<div style="display:flex;gap:6px;flex-wrap:wrap;">
+                                ${c.simulated ? `<button class="btn btn-outline btn-sm" onclick="stressTestContainer('${c.id}')">Stress Test</button>` : ''}
+                                <button class="btn btn-danger btn-sm" onclick="containerAction('${c.id}', 'STOP')">Stop</button>
+                               </div>`;
+
+                        return `
+                            <tr>
+                                <td><strong>${c.name || c.Image || c.id}</strong><br><span style="font-size:12px;color:var(--text-secondary);">${subLabel}</span></td>
+                                <td>${statusBadge}</td>
+                                <td>${Number(c.cpu || 0).toFixed(1)}%</td>
+                                <td><strong>${watts.toFixed(1)} W</strong></td>
+                                <td>$${cost.toFixed(4)} / hr</td>
+                                <td>${controlsHtml}</td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+
+                document.getElementById('kpiCount').textContent = items.length;
+                document.getElementById('kpiWatts').textContent = totalWatts.toFixed(1) + ' W';
+                document.getElementById('kpiCost').textContent = '$' + totalCost.toFixed(4);
             } catch (err) {
-                console.error('Data fetch error:', err);
+                console.error(err);
+            }
+        }
+
+        async function stressTestContainer(id) {
+            if (!sessionToken) return openLoginModal();
+            const res = await fetch(`/api/containers/${id}/stress`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + sessionToken
+                },
+                body: JSON.stringify({ durationSec: 20 })
+            });
+            const data = await res.json();
+            if (res.ok) {
+                showToast(data.message, Boolean(data.telemetry?.tripped));
+                refreshAll();
+            } else {
+                showToast(data.error || 'Stress test blocked.', true);
+            }
+        }
+
+        async function containerAction(id, action) {
+            if (!sessionToken) return openLoginModal();
+            const res = await fetch(`/api/containers/${id}/action`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + sessionToken },
+                body: JSON.stringify({ action })
+            });
+            const data = await res.json();
+            if (res.ok) {
+                showToast(data.message);
+                refreshAll();
+            } else {
+                showToast(data.error || data.message || 'Action blocked.', true);
             }
         }
 
         async function deployContainer() {
-            const rawConfig = document.getElementById('deploy-config').value;
-            const outputBox = document.getElementById('deploy-result');
-            try {
-                const config = JSON.parse(rawConfig);
-                outputBox.className = "audit-output";
-                outputBox.textContent = "Running NIST SP 800-190 compliance check and queueing deployment...";
+            if (!sessionToken) return openLoginModal();
 
-                const res = await fetch('/api/containers/deploy', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(config)
-                });
-                const result = await res.json();
-
-                if (!res.ok) {
-                    outputBox.className = "audit-output fail";
-                    outputBox.textContent = `[AUDIT FAILED] Status ${res.status}\n\n` + JSON.stringify(result, null, 2);
-                } else {
-                    outputBox.className = "audit-output";
-                    outputBox.textContent = `[SUCCESS] Audit Passed & Deployment Queued!\nJob ID: ${result.jobId}\n\n` + JSON.stringify(result, null, 2);
+            const payload = {
+                Image: document.getElementById('deployImage').value,
+                User: document.getElementById('deployUser').value,
+                HostConfig: {
+                    ReadonlyRootfs: document.getElementById('deployReadonly').checked,
+                    CapDrop: document.getElementById('deployCapDrop').checked ? ['ALL'] : [],
+                    RestartPolicy: { Name: document.getElementById('deployRestart').value },
+                    SecurityOpt: document.getElementById('deploySeccomp').checked ? ['seccomp=default'] : []
                 }
-            } catch (err) {
-                outputBox.className = "audit-output fail";
-                outputBox.textContent = "Invalid JSON Manifest or Server Error: " + err.message;
+            };
+
+            const res = await fetch('/api/containers/deploy', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + sessionToken },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+
+            const box = document.getElementById('auditResultBox');
+            const list = document.getElementById('auditResultList');
+            box.style.display = 'block';
+
+            const logs = data.auditLog || data.log || [];
+            list.innerHTML = logs.map(item => `
+                <div>
+                    <span class="badge ${item.status === 'PASS' ? 'badge-green' : 'badge-red'}">${item.status}</span>
+                    <strong>${item.check}:</strong> ${item.detail}
+                </div>
+            `).join('');
+
+            if (res.ok) {
+                showToast('Application passed safety screening and launched!');
+                refreshAll();
+            } else {
+                showToast(data.error || 'Blocked by Safety Screening!', true);
             }
         }
 
-        async function fetchQueue() {
+        async function fetchCircuitBreaker() {
             try {
-                const res = await fetch('/api/jobs');
+                const res = await fetch('/api/finops/circuit-breaker');
                 const data = await res.json();
-                document.getElementById('val-jobs').textContent = data.counts.waiting + data.counts.active;
+                if (data.maxWatts) document.getElementById('cbMaxWatts').value = data.maxWatts;
+                if (data.maxHourlyCost) document.getElementById('cbMaxCost').value = data.maxHourlyCost;
+                document.getElementById('kpiGuardLimit').textContent = `Cap: ${data.maxWatts || 130}W / $${data.maxHourlyCost || 0.02}/hr`;
+            } catch (e) {}
+        }
 
-                let html = '';
-                data.jobs.forEach(j => {
-                    html += `
-                    <tr>
-                        <td style="font-family: monospace;">${j.id}</td>
-                        <td>${j.name.toUpperCase()}</td>
-                        <td style="font-family: monospace; font-size: 12px; color: var(--text-muted);">${JSON.stringify(j.data)}</td>
-                        <td>${new Date(j.timestamp).toLocaleTimeString()}</td>
-                    </tr>`;
-                });
-                document.getElementById('job-table-body').innerHTML = html || '<tr><td colspan="4" style="text-align: center; color: var(--text-muted);">No jobs in queue</td></tr>';
-            } catch (err) {
-                console.error('Failed to fetch queue', err);
+        async function saveCircuitBreaker() {
+            if (!sessionToken) return openLoginModal();
+            const res = await fetch('/api/finops/circuit-breaker', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + sessionToken },
+                body: JSON.stringify({
+                    maxWatts: parseFloat(document.getElementById('cbMaxWatts').value),
+                    maxHourlyCost: parseFloat(document.getElementById('cbMaxCost').value)
+                })
+            });
+            const data = await res.json();
+            if (res.ok) {
+                showToast('Cost Guard protection limits updated!');
+                fetchCircuitBreaker();
+                fetchJobs();
+            } else {
+                showToast(data.error || data.message, true);
             }
         }
 
-        async function populateLogDropdown() {
+        async function fetchHardware() {
             try {
-                const res = await fetch('/api/containers');
-                const data = await res.json();
-                const select = document.getElementById('log-container-select');
-                let options = '<option value="">Select a container...</option>';
-                data.forEach(c => {
-                    options += `<option value="${c.fullId}">${c.name} (${c.id})</option>`;
-                });
-                select.innerHTML = options;
-            } catch (err) {
-                console.error('Failed to populate logs', err);
+                const res = await fetch('/api/hardware/profile');
+                const hw = await res.json();
+                document.getElementById('hwName').value = hw.machineName;
+                document.getElementById('hwTdp').value = hw.maxTdpWatts;
+                document.getElementById('hwRate').value = hw.kwhCostUsd;
+                document.getElementById('kpiMachine').textContent = `Profile: ${hw.machineName} ($${hw.kwhCostUsd}/kWh)`;
+            } catch (e) {}
+        }
+
+        async function saveHardwareProfile() {
+            if (!sessionToken) return openLoginModal();
+            const res = await fetch('/api/hardware/profile', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + sessionToken },
+                body: JSON.stringify({
+                    machineName: document.getElementById('hwName').value,
+                    maxTdpWatts: parseFloat(document.getElementById('hwTdp').value),
+                    kwhCostUsd: parseFloat(document.getElementById('hwRate').value)
+                })
+            });
+            const data = await res.json();
+            if (res.ok) {
+                showToast('Power calibration saved!');
+                refreshAll();
+            } else {
+                showToast(data.error || data.message, true);
             }
         }
 
-        async function fetchLogs() {
-            const containerId = document.getElementById('log-container-select').value;
-            const logBox = document.getElementById('log-output-box');
-            if (!containerId) {
-                logBox.textContent = "Select a running container to view stdout/stderr stream...";
+        async function fetchJobs() {
+            if (!sessionToken) {
+                document.getElementById('activityTableBody').innerHTML =
+                    '<tr><td colspan="3" style="color: var(--text-secondary);">Locked. Unlock admin session to view audit logs.</td></tr>';
                 return;
             }
-            logBox.textContent = "Fetching log stream...";
             try {
-                const res = await fetch(`/api/containers/${containerId}/logs`);
-                const logs = await res.text();
-                logBox.textContent = logs || "No logs available for this container.";
-            } catch (err) {
-                logBox.textContent = "Error fetching logs: " + err.message;
-            }
+                const res = await fetch('/api/jobs', {
+                    headers: { 'Authorization': 'Bearer ' + sessionToken }
+                });
+                if (!res.ok) return;
+                const data = await res.json();
+                const tbody = document.getElementById('activityTableBody');
+                if (!data.jobs || !data.jobs.length) {
+                    tbody.innerHTML = '<tr><td colspan="3" style="color: var(--text-secondary);">No recorded events yet.</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = data.jobs.map(j => `
+                    <tr>
+                        <td>${new Date(j.timestamp).toLocaleTimeString()}</td>
+                        <td><span class="badge badge-blue">${j.name}</span></td>
+                        <td style="color: var(--text-secondary);">${JSON.stringify(j.data)}</td>
+                    </tr>
+                `).join('');
+            } catch (e) {}
         }
 
-        // Poll metrics every 3 seconds
-        setInterval(fetchMetrics, 3000);
-        fetchMetrics();
+        function refreshAll() {
+            fetchContainers();
+            fetchCircuitBreaker();
+            fetchHardware();
+            fetchJobs();
+        }
+
+        updateAuthUI();
+        refreshAll();
+        setInterval(fetchContainers, 5000);
+        setInterval(fetchJobs, 5000);
     </script>
 </body>
 </html>
